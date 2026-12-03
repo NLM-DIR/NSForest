@@ -26,9 +26,9 @@ pip install .
 
 ## Prerequisites
 
-* This package is written and tested in python 3.14.3, scanpy 1.12.1, pandas 2.3.3.
-* Other required libraries: anndata, numpy, scikit-learn, matplotlib, plotly, time, tqdm.
-* See nsForest\_env.yml for the full, verified dependency list with version ranges.
+* This package is tested on Python 3.11, 3.12, 3.13 and 3.14 (Linux). Latest versions verified: scanpy 1.13.0, anndata 0.13.4, numpy 2.5.5, pandas 2.3.3, matplotlib 3.11.2, scikit-learn 1.9.1.
+* Other required libraries: scanpy, anndata, numpy, pandas, matplotlib, tqdm, plotly, scikit-learn.
+* See nsForest\_env.yml for a full reference environment and pyproject.toml for the declared version ranges.
 
 ## NS-Forest workflow
 
