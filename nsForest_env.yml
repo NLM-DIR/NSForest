@@ -2,7 +2,7 @@ name: nsForest_env
 channels:
   - conda-forge
 dependencies:
-  - python=3.14.3
+  - python>=3.11,<3.15
   - scanpy>=1.11.5,<2.0
   - anndata>=0.12.10,<1.0
   - numpy>=2.4.3,<3.0
@@ -10,11 +10,11 @@ dependencies:
   - matplotlib>=3.10.8,<4.0
   - tqdm>=4.66.1,<5.0
   - plotly>=5.19.0,<6.0
-  - scikit-learn
+  - scikit-learn>=1.6,<2.0
   - ipykernel
-  - pytest>=7.4.0,<8.0
+  - pytest>=9.1,<10.0
   - sphinx>=7.2.6,<8.0
-  - sphinx-rtd-theme
+  - sphinx-rtd-theme>=2.0,<3.0
   - nbsphinx
   - notebook
   - r-irkernel
