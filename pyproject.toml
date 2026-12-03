@@ -1,26 +1,43 @@
-[tool.poetry]
+[project]
 name = "nsforest"
 version = "4.2"
 description =  "A machine learning method for the discovery of minimum marker gene combinations for cell type identification from single-cell RNA sequencing"
 license = "MIT"
 authors = [
-    "Renee Zhang <yun.zhang@nih.gov>",
-    "Richard Scheuermann <richard.scheuermann@nih.gov>",
-    "Brian Aevermann <baevermann@chanzuckerberg.com>", 
-    "Angela Liu <aliu@jcvi.org>", 
-    "Beverly Peng <bpeng@jcvi.org>", 
-    "Rana Khalil <rana.khalil@nih.gov>", 
-    "Ajith V. Pankajam <ajith.viswanathanasaripankajam@nih.gov>"
+    { name = "Renee Zhang", email = "yun.zhang@nih.gov" },
+    { name = "Richard Scheuermann", email = "richard.scheuermann@nih.gov" },
+    { name = "Brian Aevermann", email = "baevermann@chanzuckerberg.com" },
+    { name = "Angela Liu", email = "aliu@jcvi.org" },
+    { name = "Beverly Peng", email = "bpeng@jcvi.org" },
+    { name = "Rana Khalil", email = "rana.khalil@nih.gov" },
+    { name = "Ajith V. Pankajam", email = "ajith.viswanathanasaripankajam@nih.gov" }
 ]
 maintainers = [
-    "Rana Khalil <rana.khalil@nih.gov>"
+    { name = "Rana Khalil", email = "rana.khalil@nih.gov" }
 ]
 readme = "README.md"
+
+requires-python = ">=3.11,<3.15"
+
+dependencies = [
+    "scanpy>=1.11.5,<2.0",
+    "anndata>=0.12.10,<1.0",
+    "numpy>=2.4.3,<3.0",
+    "pandas>=2.3.3,<3.0",     
+    "matplotlib>=3.10.8,<4.0",
+    "tqdm>=4.66.1,<5.0",
+    "plotly>=5.19.0,<6.0",
+    "scikit-learn>=1.6,<2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/NLM-DIR/NSForest"
+Repository = "https://github.com/NLM-DIR/NSForest"
+Documentation = "https://nsforest.readthedocs.io/en/latest/"
+
+[tool.poetry]
 packages = [{ include = "nsforest" }]
 
-[tool.poetry.dependencies]
-scanpy = "^1.11.5"
-python = "^3.14.3"
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api" 
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
