@@ -6,6 +6,22 @@ from tqdm import tqdm # may have to play with "import tqdm" vs "from tqdm import
 import matplotlib.pyplot as plt
 import scanpy as sc
 import logging
+import inspect
+
+def _dendrogram_rep_kwargs(key="X_pca"):
+    """Build the 'representation' kwarg for sc.tl.dendrogram across scanpy versions.
+
+    scanpy >= 1.13 renamed `use_rep` to `use` and expects an anndata accessor
+    (A.obsm[key]) instead of a bare string. Older scanpy only has `use_rep`.
+    """
+    params = inspect.signature(sc.tl.dendrogram).parameters
+    if "use" in params:
+        try:
+            from anndata.acc import A
+            return {"use": A.obsm[key]}
+        except ImportError:
+            pass
+    return {"use_rep": key}
 
 def dendrogram(adata, cluster_header, *, tl_kwargs = {}, pl_kwargs = {}, save = False, figsize = None, 
                output_folder = "", outputfilename_suffix = ""): 
@@ -47,7 +63,7 @@ def dendrogram(adata, cluster_header, *, tl_kwargs = {}, pl_kwargs = {}, save = 
         print(f"Saving dendrogram as...\n{output_folder}dendogram_{outputfilename_suffix}.{save}")
     if not adata.obsm or "X_pca" not in adata.obsm: 
         sc.pp.pca(adata)
-    sc.tl.dendrogram(adata, cluster_header, use_rep="X_pca", **tl_kwargs)
+    sc.tl.dendrogram(adata, cluster_header, **_dendrogram_rep_kwargs("X_pca"), **tl_kwargs)
     if not figsize: 
         n_clusters = len(adata.obs[cluster_header].unique())
         fig_width = max(6.4, n_clusters/5)
@@ -303,6 +319,7 @@ def spaceTx_genefilter(adata, lower_percentile = 0.1, upper_percentile = 0.99, m
         ind_selected_final = ind_selected_expr
     elif species not in species_dict: 
         print("ERROR: attempting to filter transcript length. Add species in species_dict and gencode_annotation folder")
+        return
     else: 
         annotation_txLength = pd.read_csv(species_dict[species], low_memory = False)
         # column check
